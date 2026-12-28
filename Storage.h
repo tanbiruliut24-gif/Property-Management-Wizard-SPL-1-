@@ -20,3 +20,23 @@ struct ContractorRecord {
     int experience;
     bool verified;
 };
+
+class Storage {
+public:
+    vector<UserRecord> users;
+    vector<ContractorRecord> contractors;
+
+    Storage() {
+    
+    };
+
+    // find functions return the index, or -1 if not found
+    int findUserById(int userId) {
+        for (int i = 0; i < (int)users.size(); i++) {
+            if (users[i].id == userId) {
+                return i;
+            }
+        }
+        return -1;
+    }
+};
