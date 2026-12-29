@@ -13,14 +13,17 @@ public:
     void showMenu(Storage& db){                  //Show admin menu and handle user choice
         while(true) {
             printTitle("Admin Menu - " + name);
-            cout<< " 1. View All Users" << endl;
-            cout << " 2. Change PIN" << endl;
+            cout<<  " 1. View All Users" << endl;
+            cout << "2. Verify a Contractor" << endl;
+            cout << " 3. Change PIN" << endl;
             cout<< " 0. Logout" << endl;
-            int choice = readNumber("> ", 0, 2);
+            int choice = readNumber("> ", 0, 3);
 
             if(choice == 1){
                 viewAllUsers(db);
             } else if(choice == 2){
+                verifyContractor(db);
+            } else if(choice == 3){
                 changePin(db);
             } else{
                 cout << "Logged out." << endl;
@@ -44,4 +47,39 @@ private:
                  << db.users[i].area << endl;
         }  }
     
-    };
+
+
+                                                    
+    //showing not verified contractor
+    void verifyContractor(Storage& db){           
+        printTitle("Verify a Contractor");
+
+        vector<int> list;
+        for(int i = 0; i < (int)db.contractors.size(); i++) {
+            if (db.contractors[i].verified == false) {
+                list.push_back(i);
+            }
+        }
+
+        if(list.size() == 0) {
+            cout<< "All contractors are already verified." << endl;
+            return;
+        }
+
+        for(int i = 0; i < (int)list.size(); i++) {
+            ContractorRecord c = db.contractors[list[i]];
+            UserRecord u = db.users[db.findUserById(c.userId)];
+            cout << " " << i + 1 << ". " << u.name << " - " << c.category << ", " << u.area
+                 << ", " << c.experience << " years, " << u.phone << endl;
+        }
+
+        int pick = readNumber("Select contractor to verify (0 = back): ", 0, list.size());
+        if (pick == 0) {
+            return;
+        }
+
+        db.contractors[list[pick - 1]].verified = true;
+        db.save();
+        cout << "Contractor verified." << endl;
+       }
+};
