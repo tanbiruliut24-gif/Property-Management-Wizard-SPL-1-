@@ -15,15 +15,18 @@ public:
             printTitle("Admin Menu - " + name);
             cout<<  " 1. View All Users" << endl;
             cout << "2. Verify a Contractor" << endl;
-            cout << " 3. Change PIN" << endl;
-            cout<< " 0. Logout" << endl;
-            int choice = readNumber("> ", 0, 3);
+            cout << "3. Summary" << endl;
+            cout << "4. Change PIN" << endl;
+            cout<< "0. Logout" << endl;
+            int choice = readNumber("> ", 0,4);
 
             if(choice == 1){
                 viewAllUsers(db);
             } else if(choice == 2){
                 verifyContractor(db);
             } else if(choice == 3){
+                showSummary(db);
+            } else if(choice == 4){
                 changePin(db);
             } else{
                 cout << "Logged out." << endl;
@@ -82,4 +85,29 @@ private:
         db.save();
         cout << "Contractor verified." << endl;
        }
+       // counts users of each kind
+    void showSummary(Storage& db) {
+        printTitle("Summary");
+
+        int customers = 0;
+        for (int i = 0; i < (int)db.users.size(); i++) {
+            if (db.users[i].role == "customer") {
+                customers++;
+            }
+        }
+
+        int verified = 0;
+        for (int i = 0; i < (int)db.contractors.size(); i++) {
+            if (db.contractors[i].verified) {
+                verified++;
+            }
+        }
+
+        cout << "Total users          : " << db.users.size() << endl;
+        cout << "Customers            : " << customers << endl;
+        cout << "Contractors          : " << db.contractors.size() << endl;
+        cout << "Verified contractors : " << verified << endl;
+    }
+
+
 };
