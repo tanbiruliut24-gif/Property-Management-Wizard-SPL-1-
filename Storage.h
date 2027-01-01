@@ -39,4 +39,19 @@ public:
         }
         return -1;
     }
+     int findContractor(int userId) {
+        for (int i = 0; i < (int)contractors.size(); i++) {
+            if (contractors[i].userId == userId) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    int nextUserId() {
+        if (users.size() == 0) {
+            return 1;
+        }
+        return users[users.size() - 1].id + 1;
+    }
 };
