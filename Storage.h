@@ -27,7 +27,7 @@ public:
     vector<ContractorRecord> contractors;
 
     Storage() {
-    
+        load();
     };
 
     // find functions return the index, or -1 if not found
@@ -64,7 +64,9 @@ public:
         u.area = area;
         u.address = address;
         users.push_back(u);
+        save();
         return u.id;
+        
     }
     int addContractor(string name, string phone, string pin, string area, string address,
                       string category, int price, int experience, bool verified) {
@@ -76,7 +78,9 @@ public:
         c.experience = experience;
         c.verified = verified;
         contractors.push_back(c);
+        save();
         return userId;
+        
     }
     void save() {
         ofstream userFile("users.txt");
