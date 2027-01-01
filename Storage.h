@@ -66,4 +66,16 @@ public:
         users.push_back(u);
         return u.id;
     }
+    int addContractor(string name, string phone, string pin, string area, string address,
+                      string category, int price, int experience, bool verified) {
+        int userId = addUser(name, phone, pin, "contractor", area, address);
+        ContractorRecord c;
+        c.userId = userId;
+        c.category = category;
+        c.price = price;
+        c.experience = experience;
+        c.verified = verified;
+        contractors.push_back(c);
+        return userId;
+    }
 };
