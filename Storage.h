@@ -54,4 +54,16 @@ public:
         }
         return users[users.size() - 1].id + 1;
     }
+     int addUser(string name, string phone, string pin, string role, string area, string address) {
+        UserRecord u;
+        u.id = nextUserId();
+        u.name = name;
+        u.phone = phone;
+        u.pin = pin;
+        u.role = role;
+        u.area = area;
+        u.address = address;
+        users.push_back(u);
+        return u.id;
+    }
 };
