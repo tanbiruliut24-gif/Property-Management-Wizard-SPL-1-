@@ -78,4 +78,21 @@ public:
         contractors.push_back(c);
         return userId;
     }
+    void save() {
+        ofstream userFile("users.txt");
+        for (int i = 0; i < (int)users.size(); i++) {
+            userFile << users[i].id << "|" << users[i].name << "|" << users[i].phone << "|"
+                     << users[i].pin << "|" << users[i].role << "|" << users[i].area << "|"
+                     << users[i].address << endl;
+        }
+        userFile.close();
+
+        ofstream contractorFile("contractors.txt");
+        for (int i = 0; i < (int)contractors.size(); i++) {
+            contractorFile << contractors[i].userId << "|" << contractors[i].category << "|"
+                           << contractors[i].price << "|" << contractors[i].experience << "|"
+                           << contractors[i].verified << endl;
+        }
+        contractorFile.close();
+    }
 };
