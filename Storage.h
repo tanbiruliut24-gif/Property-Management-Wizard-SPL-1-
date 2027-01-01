@@ -95,4 +95,26 @@ public:
         }
         contractorFile.close();
     }
+    void load() {
+        users.clear();
+        contractors.clear();
+        string line;
+
+        ifstream userFile("users.txt");
+        while (getline(userFile, line)) {
+            vector<string> parts = splitLine(line);
+            if (parts.size() == 7) {
+                UserRecord u;
+                u.id = stoi(parts[0]);
+                u.name = parts[1];
+                u.phone = parts[2];
+                u.pin = parts[3];
+                u.role = parts[4];
+                u.area = parts[5];
+                u.address = parts[6];
+                users.push_back(u);
+            }
+        }
+        userFile.close();
+    }
 };
