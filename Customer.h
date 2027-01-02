@@ -81,4 +81,14 @@ public:
                 <<setw(13)<< u.phone << verifiedText << endl;
                 }
             }
-            
+
+            void editAddress(Storage& db){
+                printTitle("Edit My Address");
+                int position = db.findUserById(id);
+                cout<<"Current address: "<< db.users[position].address<<endl;
+
+                db.users[position].address = readText("New address (house / road): ");
+                db.save();
+                cout << "Address updated." << endl;
+            }
+        
