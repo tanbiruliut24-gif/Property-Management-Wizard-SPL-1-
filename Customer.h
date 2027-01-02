@@ -1,6 +1,7 @@
 #pragma once
 #include <iomanip>
 #include "User.h"
+class Customer : public User{
 public:
     Customer(int userId, string userName, string userPhone, string userArea)
         : User(userId, userName, userPhone, userArea){
@@ -50,7 +51,7 @@ public:
             }
 
             if(list.size()==0){
-                cout<< "Sorry, no "<< category << "found in " << area << "." << endl;
+                cout<< "Sorry, no "<< category << " found in " << area << "." << endl;
                 return;
             }
 
@@ -92,4 +93,5 @@ public:
                 //
                 cout << "Address updated." << endl;
             }
+        };
         
