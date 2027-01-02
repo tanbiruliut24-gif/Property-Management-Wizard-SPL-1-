@@ -53,4 +53,15 @@ public:
                 cout<< "Sorry, no "<< category << "found in " << area << "." << endl;
                 return;
             }
+
+            for(int i=0;i<(int)list.size();i++){
+                for(int j=0;j+1<(int)list.size();j++){
+                    if(db.contractors[list[j]].price>db.contractors[list[j+1]].price){
+                        int temp=list[j];
+                        list[j]=list[j+1];
+                        list[j+1]=temp;
+                    }
+                }
+            }
+            
             }
