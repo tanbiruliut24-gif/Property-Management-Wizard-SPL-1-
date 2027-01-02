@@ -36,3 +36,21 @@ public:
                 }
             }
         }
+
+        private:
+            void findService(Storage& db){
+                printTitle("Find a Service");
+                string category=chooseFromList("Which service do you need?", CATEGORIES);
+            vector<int> list;
+            for(int i=0;i<(int)db.contractors.size();i++){
+                int u=db.findUserById(db.contractors[i].userId);
+                if(db.contractors[i].category == category && db.users[u].area == area){
+                    list.push_back(i);
+                }
+            }
+
+            if(list.size()==0){
+                cout<< "Sorry, no "<< category << "found in " << area << "." << endl;
+                return;
+            }
+            }
