@@ -63,5 +63,22 @@ public:
                     }
                 }
             }
-            
+            cout<<endl<<category<<" in "<<area<<" (lowest price first):"<< endl;
+            cout<<left<<setw(4)<<"No"<<setw(22)<< "Name"<<setw(10)<<"Price"
+                <<setw(12)<<"Experience"<<setw(13)<<"Phone"<<"Verified"<<endl;
+            printLine();
+
+            for(int i=0;i<(int)list.size();i++){
+                ContractorRecord c = db.contractors[list[i]];
+                UserRecord u = db.users[db.findUserById(c.userId)];
+                string verifiedText = "No";
+                if(c.verified){
+                    verifiedText="Yes";
+                }
+                cout<<left<<setw(4)<<i+1<<setw(22)<<u.name
+                <<setw(10)<<to_string(c.price)+" tk"
+                <<setw(12)<<to_string(c.experience)+ " yr"
+                <<setw(13)<< u.phone << verifiedText << endl;
+                }
             }
+            
