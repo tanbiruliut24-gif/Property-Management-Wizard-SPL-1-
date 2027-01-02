@@ -14,5 +14,25 @@ public:
                 cout<<" 4. Change PIN"<< endl;
                 cout<<" 0. Logout"<<endl;
                 int choice=readNumber("> ", 0, 4);
+
+                if(choice==1){
+                    findService(db);
+                }
+                else if(choice==2){
+                    printTitle("My Profile");
+                    showProfile();
+                    int position=db.findUserById(id);
+                    cout<< "Address: " << db.users[position].address << endl;
+                }
+                else if(choice ==3){
+                    editAddress(db);
+                }
+                else if(choice==4){
+                    changePin(db);
+                }
+                else{
+                    cout<< "Logged out."<<endl;
+                    return;
+                }
             }
         }
