@@ -89,6 +89,7 @@ public:
 
                 db.users[position].address = readText("New address (house / road): ");
                 db.save();
+                //
                 cout << "Address updated." << endl;
             }
         
